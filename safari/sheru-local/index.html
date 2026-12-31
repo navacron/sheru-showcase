@@ -2,23 +2,69 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sheru's Safari — Sheru Local</title>
-    <style>
-      html, body { height: 100%; margin: 0; }
-      body {
-        display: grid; place-items: center; text-align: center;
-        background: radial-gradient(circle at 50% 70%, #2a3d26, #0d1a13 70%);
-        color: #f3d18a; font-family: Georgia, "Times New Roman", serif;
-      }
-      h1 { margin: 0 0 0.4rem; font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 400; }
-      p { margin: 0; color: #c9b98f; letter-spacing: 0.2em; text-transform: uppercase; font: 600 0.8rem system-ui, sans-serif; }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Sheru's Safari</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%A6%81%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
-    <main>
-      <h1>Sheru Local</h1>
-      <p>Qwen · Awaiting expedition</p>
-    </main>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <!-- HUD -->
+      <div id="hud" class="hidden">
+        <div class="hud-left">
+          <div class="pill" id="score-pill">
+            <span class="icon">⭐</span><span id="score">0</span>
+          </div>
+          <div class="pill" id="treasure-pill">
+            <span class="icon">💎</span><span id="treasures">0 / 12</span>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="pill">
+            <span class="icon">⏱️</span><span id="timer">0:00</span>
+          </div>
+          <button id="mute-btn" class="pill btn" title="Toggle sound">🔊</button>
+        </div>
+        <div id="energy-wrap">
+          <div id="energy-label">Energy</div>
+          <div id="energy-bar"><div id="energy-fill"></div></div>
+        </div>
+        <div id="toast"></div>
+      </div>
+
+      <!-- Touch controls -->
+      <div id="joystick" class="hidden"><div id="joystick-knob"></div></div>
+      <div id="hint" class="hidden">WASD / arrows or drag to move</div>
+
+      <!-- Title screen -->
+      <div id="title-screen" class="overlay">
+        <div class="card">
+          <h1>Sheru's Safari</h1>
+          <p class="subtitle">A tiny lion's big adventure</p>
+          <p class="desc">
+            Explore the savanna, collect all <b>12 treasures</b> before your energy runs out.
+            Watch out — zebras kick, buffalo charge and crocodiles lurk by the water!
+            Berries restore energy.
+          </p>
+          <button id="start-btn" class="big-btn">▶ Start the Safari</button>
+          <p class="best" id="best-title"></p>
+        </div>
+      </div>
+
+      <!-- End screen -->
+      <div id="end-screen" class="overlay hidden">
+        <div class="card">
+          <h1 id="end-title">Victory!</h1>
+          <p class="subtitle" id="end-subtitle"></p>
+          <p class="desc" id="end-stats"></p>
+          <button id="restart-btn" class="big-btn">↻ Play Again</button>
+        </div>
+      </div>
+
+      <div id="damage-flash"></div>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
   </body>
 </html>
