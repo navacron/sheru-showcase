@@ -2,23 +2,63 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f0b45a" />
+    <meta name="description" content="Guide Sheru the lion cub across the savanna, find seven sun gems and carry them up Pride Rock." />
     <title>Sheru's Safari — Sheru Cloud</title>
-    <style>
-      html, body { height: 100%; margin: 0; }
-      body {
-        display: grid; place-items: center; text-align: center;
-        background: radial-gradient(circle at 50% 70%, #2a3d26, #0d1a13 70%);
-        color: #f3d18a; font-family: Georgia, "Times New Roman", serif;
-      }
-      h1 { margin: 0 0 0.4rem; font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 400; }
-      p { margin: 0; color: #c9b98f; letter-spacing: 0.2em; text-transform: uppercase; font: 600 0.8rem system-ui, sans-serif; }
-    </style>
+    <link rel="stylesheet" href="./src/style.css" />
   </head>
-  <body>
-    <main>
-      <h1>Sheru Cloud</h1>
-      <p>Claude · Awaiting expedition</p>
-    </main>
+  <body data-state="loading">
+    <canvas id="view" aria-label="Sheru's Safari game world"></canvas>
+    <div id="floats" aria-hidden="true"></div>
+    <div id="vignette" aria-hidden="true"></div>
+
+    <section id="hud" aria-label="Game status">
+      <div class="status">
+        <div class="energy" id="energy" role="meter" aria-label="Energy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#b9562a" d="M24 2l5 5 7-2 2 7 7 3-2 7 3 6-5 5-1 7-7 1-5 5-6-3-7 3-4-6-7-2-1-7-5-5 3-6-2-7 7-3 2-7 7 2z" />
+            <circle cx="24" cy="25" r="14.5" fill="#f4a83a" />
+            <ellipse cx="24" cy="31" rx="7.5" ry="5.5" fill="#fff0cf" />
+            <circle cx="18" cy="23" r="2.7" fill="#2c1720" /><circle cx="30" cy="23" r="2.7" fill="#2c1720" />
+            <circle cx="19" cy="22" r=".9" fill="#fff" /><circle cx="31" cy="22" r=".9" fill="#fff" />
+            <path fill="#6b2f33" d="M21 27.500h6L24 30.500z" />
+          </svg>
+          <div class="bar"><i id="energy-fill"></i></div>
+        </div>
+        <div class="gems" id="gems" role="img" aria-label="Sun gems found"></div>
+        <p class="objective" id="objective" aria-live="polite"></p>
+      </div>
+      <div class="corner">
+        <div class="tally">
+          <div class="score"><span id="score">0</span><small id="combo"></small></div>
+          <div class="buttons">
+            <button type="button" id="mute" class="icon" aria-label="Mute sound" title="Sound (M)">
+              <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" /><path class="waves" d="M16 8.500a5 5 0 010 7M18.500 6a8.500 8.500 0 010 12" /><path class="cross" d="M16 9l5 6M21 9l-5 6" /></svg>
+            </button>
+            <button type="button" id="pause" class="icon" aria-label="Pause" title="Pause (P)">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg>
+            </button>
+          </div>
+        </div>
+        <canvas id="map" width="264" height="264" role="img" aria-label="Map of the area around Sheru"></canvas>
+      </div>
+    </section>
+
+    <div id="race" hidden><span id="race-text"></span><div class="track"><i id="race-you"></i><i id="race-zuri"></i></div></div>
+    <div id="toast" role="status"></div>
+    <div id="speech" role="status"><strong id="speaker"></strong><p id="line"></p></div>
+
+    <div id="controls">
+      <div id="stick" aria-label="Movement joystick. Push to the edge to run."><i></i></div>
+      <div class="actions">
+        <button type="button" id="talk" class="act">Talk<kbd>E</kbd></button>
+        <button type="button" id="roar" class="act">Roar<kbd>R</kbd></button>
+        <button type="button" id="jump" class="act">Jump<kbd>Space</kbd></button>
+      </div>
+    </div>
+
+    <main id="screen"></main>
+    <script type="module" src="./src/main.ts"></script>
   </body>
 </html>
