@@ -3,36 +3,161 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Five AI coding agents. One lion cub. Compare their Three.js safari adventures side by side." />
+    <meta name="description" content="Sheru is a small coding agent in Python that you can read, learn from and change. It works with local models as well as hosted ones." />
     <meta name="theme-color" content="#0d1a13" />
-    <title>Sheru's Safari — AI Coding Challenge</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23d9a441'%3E%3Cellipse cx='32' cy='42' rx='14' ry='12'/%3E%3Cellipse cx='14' cy='26' rx='6' ry='8'/%3E%3Cellipse cx='25' cy='16' rx='6' ry='8'/%3E%3Cellipse cx='39' cy='16' rx='6' ry='8'/%3E%3Cellipse cx='50' cy='26' rx='6' ry='8'/%3E%3C/g%3E%3C/svg%3E" />
+    <meta property="og:title" content="Sheru — a small coding agent you can read" />
+    <meta property="og:description" content="A small coding agent in Python that you can read, learn from and change." />
+    <meta property="og:image" content="/sheru.png" />
+    <title>Sheru — a small coding agent you can read, learn from and change</title>
+    <link rel="icon" type="image/png" href="/sheru.png" />
   </head>
   <body>
-    <header class="hero">
+    <nav class="topbar" aria-label="Main">
+      <div class="topbar-inner">
+        <a class="brand" href="#top">
+          <img src="/sheru.png" alt="" width="36" height="36" />
+          <span>Sheru</span>
+        </a>
+        <div class="topbar-links">
+          <a href="#features">Features</a>
+          <a href="#demo">Demo</a>
+          <a href="#install">Install</a>
+        </div>
+        <a class="gh-button" href="https://github.com/navacron/sheru" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
       <div class="hero-scene" aria-hidden="true"></div>
       <div class="hero-content">
-        <p class="eyebrow">AI Coding Challenge</p>
-        <h1>Sheru's <em>Safari</em></h1>
-        <p class="tagline">Five agents. One lion cub. One savanna.</p>
-        <p class="tally" id="tally" aria-live="polite">Scouting the expeditions…</p>
+        <div class="hero-copy">
+          <p class="eyebrow">Open-source coding agent · MIT</p>
+          <h1>A coding agent you can <em>read</em>, learn from and change.</h1>
+          <p class="lede">Sheru is small and written in Python. It works with local models as well as hosted ones, and asks before risky actions.</p>
+
+          <div class="terminal" role="group" aria-label="Install command">
+            <code id="install-cmd">curl -fsSL https://raw.githubusercontent.com/navacron/sheru/main/install.sh | bash</code>
+            <button class="copy" type="button" data-copy="install-cmd">Copy</button>
+          </div>
+          <p class="fineprint">macOS, Linux and WSL · needs <code>git</code> · never uses <code>sudo</code> or touches your system Python</p>
+
+          <div class="cta">
+            <a class="launch" href="https://github.com/navacron/sheru" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            <a class="ghost" href="#demo">Play what it built <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="mascot">
+          <img src="/sheru.png" alt="Sheru, a lion cub wearing a glowing AI collar" width="400" height="400" />
+        </div>
       </div>
     </header>
 
-    <main>
-      <section class="pride" aria-labelledby="sheru-heading">
-        <h2 id="sheru-heading" class="pride-title"><span>Sheru</span> agent</h2>
-        <div class="grid grid-3" id="sheru-grid"></div>
-      </section>
+    <section class="stats" aria-label="Sheru in numbers">
+      <div><strong>~545</strong><span>tokens for its fixed prompt and tools</span></div>
+      <div><strong>4</strong><span>core tools: read, write, edit, bash</span></div>
+      <div><strong>&lt;300</strong><span>lines in the agent loop</span></div>
+      <div><strong>18</strong><span>runnable chapters to build it yourself</span></div>
+    </section>
 
-      <section class="pride" aria-labelledby="pi-heading">
-        <h2 id="pi-heading" class="pride-title"><span>Pi</span> agent</h2>
-        <div class="grid grid-2" id="pi-grid"></div>
-      </section>
-    </main>
+    <section class="section" id="features" aria-labelledby="features-heading">
+      <div class="section-head">
+        <p class="eyebrow">What works today</p>
+        <h2 id="features-heading">Small enough to read. Complete enough to use.</h2>
+      </div>
+      <div class="features">
+        <article>
+          <h3>Local and hosted models</h3>
+          <p>Anthropic, OpenAI and any OpenAI-compatible server, such as Ollama, LM Studio or <code>mlx_lm.server</code>. <code>/model</code> moves a session between them.</p>
+        </article>
+        <article>
+          <h3>Asks before risky actions</h3>
+          <p>Ordinary work runs. Deleting, installing, the network, <code>sudo</code>, <code>git push</code> and files holding secrets wait for your yes.</p>
+        </article>
+        <article>
+          <h3>An advisor</h3>
+          <p>A stronger model the working model may ask for a plan, a review or a final check, such as a local Qwen advised by Claude.</p>
+        </article>
+        <article>
+          <h3>Built for long work</h3>
+          <p>Results capped to the window, old ones summarized, sessions resumed with <code>-c</code> and branched with <code>/fork</code>.</p>
+        </article>
+        <article>
+          <h3>Chat, print and JSON</h3>
+          <p>Streamed answers with diffs and a token and cost footer. <code>-p</code> for scripts, <code>--json</code> for one event per line.</p>
+        </article>
+        <article>
+          <h3>Learn by building</h3>
+          <p>Short, runnable chapters add one idea at a time, from a loop with a single tool to subagents and MCP, until you could have written Sheru yourself.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section demo" id="demo" aria-labelledby="demo-heading">
+      <div class="section-head">
+        <p class="eyebrow">Demo · AI coding challenge</p>
+        <h2 id="demo-heading">Sheru's <em>Safari</em></h2>
+        <p class="section-lede">We gave Sheru one brief, a 3D game about a lion cub, and ran it three times: on a local Qwen, on Claude, and on Qwen with Claude as its advisor. Every game below was built by Sheru. Play them here.</p>
+        <p class="tally" id="tally" aria-live="polite">Scouting the expeditions…</p>
+      </div>
+      <nav class="jump" aria-label="Variations">
+        <div class="jump-inner" id="jump"></div>
+      </nav>
+      <div class="stages" id="stages"></div>
+
+      <div class="prompt" id="prompt" hidden>
+        <p class="eyebrow">The same first message for every run</p>
+        <h3>Starter prompt</h3>
+        <div class="prompt-card">
+          <button class="copy" type="button" data-copy="prompt-text">Copy</button>
+          <pre id="prompt-text"></pre>
+        </div>
+        <p class="prompt-note">Each run also read the identical <code>AGENTS.md</code> brief in its own folder.</p>
+      </div>
+    </section>
+
+    <section class="section install" id="install" aria-labelledby="install-heading">
+      <div class="section-head">
+        <p class="eyebrow">Install</p>
+        <h2 id="install-heading">One line, then choose a model.</h2>
+        <p class="section-lede">The installer sets up <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a> if you don't have it, then Sheru with its own Python. It never asks for keys or calls a model.</p>
+      </div>
+
+      <div class="install-grid">
+        <div class="step">
+          <span class="step-n">1</span>
+          <h3>Install</h3>
+          <div class="terminal">
+            <code id="install-cmd-2">curl -fsSL https://raw.githubusercontent.com/navacron/sheru/main/install.sh | bash</code>
+            <button class="copy" type="button" data-copy="install-cmd-2">Copy</button>
+          </div>
+          <p>Prefer to read it first?</p>
+          <pre class="code" id="read-first">curl -fsSL -o install.sh https://raw.githubusercontent.com/navacron/sheru/main/install.sh
+less install.sh
+bash install.sh</pre>
+          <p>Already use uv? The installer does only this:</p>
+          <pre class="code">uv tool install "git+https://github.com/navacron/sheru#subdirectory=packages/sheru-cli"</pre>
+        </div>
+
+        <div class="step">
+          <span class="step-n">2</span>
+          <h3>Run it in your project</h3>
+          <pre class="code"><span class="c"># the first time, choose a model; then chat here</span>
+sheru
+<span class="c"># can this model run an agent?</span>
+sheru doctor
+<span class="c"># run once, print only the answer</span>
+sheru -p "explain main.py"</pre>
+          <p>You need a model: a local server such as Ollama, LM Studio or <code>mlx_lm.server</code>, or a key for OpenRouter, Anthropic or OpenAI.</p>
+        </div>
+      </div>
+    </section>
 
     <footer class="footer">
-      <p>Previews run one at a time — click a card to wake it, or launch it in its own tab.</p>
+      <a class="brand" href="#top"><img src="/sheru.png" alt="" width="28" height="28" /><span>Sheru</span></a>
+      <p>MIT License · <a href="https://github.com/navacron/sheru" target="_blank" rel="noopener">github.com/navacron/sheru</a></p>
     </footer>
 
     <script type="module" src="/src/main.ts"></script>

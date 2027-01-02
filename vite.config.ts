@@ -1,8 +1,8 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
-/** The five independent experiment apps, each served at /safari/<id>/. */
-const experiments = ['sheru-local', 'sheru-cloud', 'sheru-hybrid', 'pi-local', 'pi-cloud'];
+/** The independent experiment apps, each served at /safari/<id>/. */
+const experiments = ['sheru-local', 'sheru-cloud', 'sheru-hybrid'];
 
 const page = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
