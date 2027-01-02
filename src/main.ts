@@ -19,7 +19,7 @@ const experiments: Experiment[] = [
     name: 'Sheru Local',
     short: 'Local',
     agent: 'Sheru',
-    model: 'Qwen',
+    model: 'Qwen 4 35B A3B',
     palette: {
       skyTop: '#f6c27a', skyBottom: '#fbe7c0', orb: '#fff4d6', orbGlow: '#ffd88a',
       hillFar: '#c79a5b', hillNear: '#8a6a3a', silhouette: '#3b2f1c', orbY: 120,
@@ -30,7 +30,7 @@ const experiments: Experiment[] = [
     name: 'Sheru Cloud',
     short: 'Cloud',
     agent: 'Sheru',
-    model: 'Claude',
+    model: 'Claude Opus',
     palette: {
       skyTop: '#e9a24a', skyBottom: '#f7d58e', orb: '#fff8e0', orbGlow: '#ffe2a0',
       hillFar: '#b9843e', hillNear: '#7d5a28', silhouette: '#33260f', orbY: 70,

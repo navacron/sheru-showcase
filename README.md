@@ -5,8 +5,8 @@ The landing page for [Sheru](https://github.com/navacron/sheru), a small coding 
 | Route | App | Agent · Model |
 | --- | --- | --- |
 | `/` | Sheru landing page and demo | — |
-| `/safari/sheru-local/` | Sheru Local | Sheru · Qwen |
-| `/safari/sheru-cloud/` | Sheru Cloud | Sheru · Claude |
+| `/safari/sheru-local/` | Sheru Local | Sheru · Qwen 4 35B A3B |
+| `/safari/sheru-cloud/` | Sheru Cloud | Sheru · Claude Opus |
 | `/safari/sheru-hybrid/` | Sheru Hybrid | Sheru · Qwen + Claude |
 
 ## Local development
@@ -31,8 +31,8 @@ Run `npm install` at the root once. Then, for each variation:
 
    | Variation | Working directory | Agent | Model |
    | --- | --- | --- | --- |
-   | Sheru Local | `safari/sheru-local/` | Sheru | Qwen |
-   | Sheru Cloud | `safari/sheru-cloud/` | Sheru | Claude |
+   | Sheru Local | `safari/sheru-local/` | Sheru | Qwen 4 35B A3B |
+   | Sheru Cloud | `safari/sheru-cloud/` | Sheru | Claude Opus |
    | Sheru Hybrid | `safari/sheru-hybrid/` | Sheru | Qwen + Claude |
 
 2. Paste the starter prompt below, unchanged, as the first message.
